@@ -1,5 +1,6 @@
 package net.glasslauncher.mods.glasstech.item;
 
+import net.glasslauncher.mods.glasstech.util.VecHelper;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.Vec3d;
@@ -41,7 +42,7 @@ public interface GTJetPackTick extends GTArmorPlayerTick {
         }
 
         Vec3d vec3d = Vec3d.create(player.sidewaysSpeed > 0 ? getHorizontalAcceleration() / 1.2 : player.sidewaysSpeed < 0 ? -getHorizontalAcceleration() / 1.2 : 0, 0, player.forwardSpeed > 0 ? getHorizontalAcceleration() : player.forwardSpeed < 0 ? -getHorizontalAcceleration() / 1.5 : 0);
-        vec3d.rotateY((float) Math.toRadians(-player.yaw % 360));
+        VecHelper.rotateY(vec3d, (float) Math.toRadians(-player.yaw % 360));
         player.velocityX += vec3d.x;
         player.velocityZ += vec3d.z;
 
